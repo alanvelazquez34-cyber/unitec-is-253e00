@@ -1,0 +1,40 @@
+@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@functions
+{
+    public double perimetro { get; private set; }
+    public double area { get; private set; }
+    public double volumen { get; private set; }
+    public bool tieneResultados { get; private set; }
+
+    public void OnPost(double radio, double altura)
+    {
+        perimetro = Application.Circulo.CalcularPerimetro(radio);
+        area = Application.Circulo.CalcularArea(radio);
+        volumen = Application.PrismaCircular.CalcularVolumenPorArea(area, altura);
+        tieneResultados = true;
+    }
+}
+
+<h1>
+    Calculadora de Perímetro y Área del Círculo; y Volumen de Prisma Circular
+</h1>
+
+<form method="post">
+    Dame el radio (cm): <input type="number" name="radio" step="0.01"/>
+    <br/>
+    Dame la altura (cm): <input type="number" name="altura" step="0.01"/>
+    <br/>
+    <button type="submit">Calcular</button>
+</form>
+
+@if (tieneResultados)
+{
+    <hr/>
+    <h2>Resultados</h2>
+    <p>Perímetro: @perimetro cm</p>
+    <p>Área: @area cm²</p>
+    <p>Volumen: @volumen cm</p>    
+    <p>Volumen: @volumen cm³</p>
+}
